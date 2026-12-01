@@ -1,0 +1,51 @@
+# Dependencies and package-manager caches (keep lockfiles tracked)
+node_modules/
+.npm/
+.pnpm-store/
+
+# Build output and tool caches
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+.cache/
+.eslintcache
+/aniops-server/target/
+
+# Test output (keep test source files tracked)
+coverage/
+playwright-report/
+playwright/.cache/
+test-results/
+blob-report/
+
+# Local environment values (keep configuration templates tracked)
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+
+# Logs
+logs/
+*.log
+
+# Editor and operating-system files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python helper-script caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# Preserve the existing policy for local project documents
+/docs/
