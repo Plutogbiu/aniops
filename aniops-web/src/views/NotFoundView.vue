@@ -1,0 +1,1 @@
+<template><section class="empty-state not-found"><p class="eyebrow">404 · PAGE NOT FOUND</p><h1>这一页，暂时没有故事</h1><p>返回番剧索引，发现下一部喜欢的作品。</p><RouterLink class="primary-button" to="/anime">浏览番剧</RouterLink></section></template>
