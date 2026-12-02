@@ -16,6 +16,9 @@ const links = [
   { label: '时间表', icon: CalendarDays, path: '/schedule' }, { label: '排行榜', icon: ChartNoAxesColumnIncreasing, path: '/rankings' },
   { label: '追番', icon: Heart, path: '/following' }, { label: '收藏', icon: Bookmark, path: '/favorites' },
 ]
+function isNavActive(path: string) {
+  return path === '/' ? route.path === '/' : path === '/anime' && (route.path.startsWith('/anime') || route.path.startsWith('/watch/'))
+}
 watch(() => route.query.q, q => { search.value = typeof q === 'string' ? q : '' }, { immediate: true })
 watch(() => route.fullPath, () => { mobileOpen.value = false })
 function submitSearch() {
@@ -45,7 +48,7 @@ onBeforeUnmount(() => { document.removeEventListener('fullscreenchange', syncFul
       </RouterLink>
       <nav class="desktop-nav" aria-label="主导航">
         <template v-for="item in links" :key="item.label">
-          <RouterLink v-if="item.path === '/anime'" :to="item.path" class="nav-item" :class="{ active: route.path.startsWith('/anime') }" :aria-current="route.path.startsWith('/anime') ? 'page' : undefined"><component :is="item.icon" :size="18" />{{ item.label }}</RouterLink>
+          <RouterLink v-if="item.path === '/' || item.path === '/anime'" :to="item.path" class="nav-item" :class="{ active: isNavActive(item.path) }" :aria-current="isNavActive(item.path) ? 'page' : undefined"><component :is="item.icon" :size="18" />{{ item.label }}</RouterLink>
           <span v-else class="nav-pending" :title="`${item.label}页面尚未开放`"><button class="nav-item" disabled><component :is="item.icon" :size="18" />{{ item.label }}</button></span>
         </template>
       </nav>
@@ -63,7 +66,7 @@ onBeforeUnmount(() => { document.removeEventListener('fullscreenchange', syncFul
     </div>
     <nav v-if="mobileOpen" id="mobile-nav" class="mobile-nav page-container" aria-label="移动导航">
       <template v-for="item in links" :key="item.path">
-        <RouterLink v-if="item.path === '/anime'" class="nav-item active" to="/anime" @click="mobileOpen = false"><component :is="item.icon" :size="18" />{{ item.label }}</RouterLink>
+        <RouterLink v-if="item.path === '/' || item.path === '/anime'" class="nav-item" :class="{ active: isNavActive(item.path) }" :aria-current="isNavActive(item.path) ? 'page' : undefined" :to="item.path" @click="mobileOpen = false"><component :is="item.icon" :size="18" />{{ item.label }}</RouterLink>
         <button v-else class="nav-item" disabled><component :is="item.icon" :size="18" />{{ item.label }}<small>待开放</small></button>
       </template>
       <button class="nav-item" disabled><UserRound :size="18" />登录<small>待开放</small></button>

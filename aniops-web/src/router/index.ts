@@ -6,7 +6,7 @@ const router = createRouter({
   routes: [{
     path: '/', component: MainLayout,
     children: [
-      { path: '', redirect: '/anime' },
+      { path: '', component: () => import('../views/HomeView.vue'), meta: { title: '首页' } },
       { path: 'anime', component: () => import('../views/AnimeLibraryView.vue'), meta: { title: '番剧索引' } },
       { path: 'anime/:id', component: () => import('../views/AnimeDetailView.vue'), meta: { title: '番剧资料' } },
       { path: 'watch/:episodeId', component: () => import('../views/WatchView.vue'), meta: { title: '正在播放' } },
